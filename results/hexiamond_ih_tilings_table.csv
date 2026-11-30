@@ -1,0 +1,54 @@
+hexiamond_code,shape_name,chirality,group,rotation_order,mirror,glide,orbit_size_mF,m_L,m_R,lr_label,distinct_count,laves_types,induced_tile_groups,ih_types
+H1,Crown,achiral,pgg,2,No,Yes,4,4,0,Ach.,3,[3^6],c1,"IH5, IH6"
+H1,Crown,achiral,p2,2,No,No,2,2,0,Ach.,1,[3^6],c1,IH4
+H1,Crown,achiral,cm,1,Yes,Yes,1,1,0,Ach.,1,[4^4],d1,IH68
+H1,Crown,achiral,pg,1,No,Yes,2,2,0,Ach.,2,[3^6]; [4^4],c1,"IH2, IH43"
+H2,Signpost (Pistol),chiral,pmg,2,Yes,Yes,4,2,2,"(2,2)",1,[3^3.4^2],c1,IH24
+H2,Signpost (Pistol),chiral,pgg,2,No,Yes,4,2,2,"(2,2)",5,[3^6]; [4^4],c1,"IH5, IH6, IH51"
+H2,Signpost (Pistol),chiral,p2,2,No,No,2,2,0,"(2,0)",2,[3^3.4^2]; [3^6],c1,"IH4, IH23"
+H2,Signpost (Pistol),chiral,pg,1,No,Yes,2,1,1,"(1,1)",2,[3^6],c1,IH2
+H3,Butterfly,achiral,cmm,2,Yes,Yes,1,1,0,Ach.,1,[3^6],d2,IH17
+H4,Crook (Club),chiral,pmg,2,Yes,Yes,4,2,2,"(2,2)",2,[4^4],c1,IH50
+H4,Crook (Club),chiral,pgg,2,No,Yes,4,2,2,"(2,2)",3,[3^6]; [4^4],c1,"IH5, IH6, IH53"
+H4,Crook (Club),chiral,p2,2,No,No,2,2,0,"(2,0)",2,[3^6]; [4^4],c1,"IH4, IH47"
+H4,Crook (Club),chiral,pm,1,Yes,No,2,1,1,"(1,1)",1,[4^4],c1,IH42
+H4,Crook (Club),chiral,pg,1,No,Yes,2,1,1,"(1,1)",3,[3^6]; [4^4],c1,"IH2, IH43, IH44"
+H4,Crook (Club),chiral,p1,1,No,No,1,1,0,"(1,0)",1,[4^4],c1,IH41
+H5,Lobster,achiral,pmg,2,Yes,Yes,2,2,0,Ach.,1,[3^6],d1,IH13
+H5,Lobster,achiral,pmg,2,Yes,Yes,4,4,0,Ach.,2,[3^3.4^2]; [4^4],c1,"IH24, IH49"
+H5,Lobster,achiral,pgg,2,No,Yes,4,4,0,Ach.,4,[3^6]; [4^4],c1,"IH5, IH6, IH53"
+H5,Lobster,achiral,p2,2,No,No,2,2,0,Ach.,4,[3^3.4^2]; [3^6]; [4^4],c1,"IH4, IH23, IH46"
+H5,Lobster,achiral,cm,1,Yes,Yes,1,1,0,Ach.,1,[3^6],d1,IH12
+H6,Chevron (Bat),achiral,p31m,3,Yes,Yes,3,3,0,Ach.,1,[3^6],d1,IH16
+H6,Chevron (Bat),achiral,pmg,2,Yes,Yes,2,2,0,Ach.,1,[3^6],d1,IH13
+H6,Chevron (Bat),achiral,pmg,2,Yes,Yes,4,4,0,Ach.,2,[3^3.4^2]; [4^4],c1,"IH24, IH49"
+H6,Chevron (Bat),achiral,pgg,2,No,Yes,4,4,0,Ach.,4,[3^6]; [4^4],c1,"IH5, IH6, IH53"
+H6,Chevron (Bat),achiral,p2,2,No,No,2,2,0,Ach.,4,[3^3.4^2]; [3^6]; [4^4],c1,"IH4, IH23, IH46"
+H6,Chevron (Bat),achiral,cm,1,Yes,Yes,1,1,0,Ach.,1,[3^6],d1,IH12
+H7,Hook (Shoe),chiral,p3,3,No,No,3,3,0,"(3,0)",1,[3^6],c1,IH7
+H7,Hook (Shoe),chiral,pmg,2,Yes,Yes,4,2,2,"(2,2)",1,[3^3.4^2],c1,IH24
+H7,Hook (Shoe),chiral,pgg,2,No,Yes,4,2,2,"(2,2)",3,[3^6],c1,"IH5, IH6"
+H7,Hook (Shoe),chiral,p2,2,No,No,2,2,0,"(2,0)",2,[3^3.4^2]; [3^6],c1,"IH4, IH23"
+H7,Hook (Shoe),chiral,pg,1,No,Yes,2,1,1,"(1,1)",1,[3^6],c1,IH2
+H8,Sphinx,chiral,pmg,2,Yes,Yes,4,2,2,"(2,2)",2,[6^3],c1,IH85
+H8,Sphinx,chiral,pgg,2,No,Yes,4,2,2,"(2,2)",4,[3^6]; [4^4],c1,"IH6, IH51, IH53"
+H8,Sphinx,chiral,p2,2,No,No,2,2,0,"(2,0)",5,[3^6]; [4^4]; [6^3],c1,"IH4, IH46, IH84"
+H8,Sphinx,chiral,pg,1,No,Yes,2,1,1,"(1,1)",1,[3^6],c1,IH3
+H9,Hexagon,achiral,p6m,6,Yes,Yes,1,1,0,Ach.,1,[3^6],d6,IH20
+H10,Snake,chiral,p6,6,No,No,3,3,0,"(3,0)",1,[3.6.3.6],c2,IH34
+H10,Snake,chiral,pmg,2,Yes,Yes,2,1,1,"(1,1)",1,[4^4],c2,IH58
+H10,Snake,chiral,pmg,2,Yes,Yes,4,2,2,"(2,2)",1,[4^4],c1,IH50
+H10,Snake,chiral,pgg,2,No,Yes,2,1,1,"(1,1)",1,[4^4],c2,IH59
+H10,Snake,chiral,pgg,2,No,Yes,4,2,2,"(2,2)",2,[3^6]; [4^4],c1,"IH6, IH53"
+H10,Snake,chiral,p2,2,No,No,1,1,0,"(1,0)",1,[4^4],c2,IH57
+H11,Yacht,chiral,pmg,2,Yes,Yes,4,2,2,"(2,2)",3,[3^3.4^2]; [4^4],c1,"IH24, IH49"
+H11,Yacht,chiral,pgg,2,No,Yes,4,2,2,"(2,2)",6,[3^6]; [4^4],c1,"IH5, IH6, IH53"
+H11,Yacht,chiral,p2,2,No,No,2,2,0,"(2,0)",6,[3^3.4^2]; [3^6]; [4^4],c1,"IH4, IH23, IH46"
+H11,Yacht,chiral,pg,1,No,Yes,2,1,1,"(1,1)",1,[3^6],c1,IH3
+H12,Bar (Rhomboid),chiral,pmg,2,Yes,Yes,2,1,1,"(1,1)",2,[4^4],c2,IH58
+H12,Bar (Rhomboid),chiral,pmg,2,Yes,Yes,4,2,2,"(2,2)",4,[3^3.4^2]; [4^4],c1,"IH24, IH50"
+H12,Bar (Rhomboid),chiral,pgg,2,No,Yes,2,1,1,"(1,1)",2,[3^6],c2,IH9
+H12,Bar (Rhomboid),chiral,pgg,2,No,Yes,4,2,2,"(2,2)",4,[3^6],c1,"IH5, IH6"
+H12,Bar (Rhomboid),chiral,p2,2,No,No,1,1,0,"(1,0)",3,[3^6]; [4^4],c2,"IH8, IH57"
+H12,Bar (Rhomboid),chiral,p2,2,No,No,2,2,0,"(2,0)",3,[3^3.4^2]; [3^6],c1,"IH4, IH23"
+H12,Bar (Rhomboid),chiral,pg,1,No,Yes,2,1,1,"(1,1)",1,[3^6],c1,IH3

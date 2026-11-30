@@ -210,9 +210,9 @@ class TorusProblem:
                     if self._image_key(p0, mi, t) in tkeys and self._is_symmetry(sol, mi, t, tkeys, None):
                         found = t
                         break
-                if found:
+                if found is not None:
                     break
-            if found:
+            if found is not None:
                 elements[mi] = found
         info = classify_group(basis2, elements)
         info['lattice'] = basis2

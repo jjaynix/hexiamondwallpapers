@@ -51,7 +51,7 @@ def search_shape(blueprint, max_tiles=12, solution_cap=200000, refine=1, log=Non
     return {'orientations': len(orientations), 'stabiliser_order': stabiliser, 'max_tiles': max_tiles, 'refine': refine, 'best': best, 'iso': iso, 'capped': capped, 'searched': searched, 'exhaustive': not capped}
 
 def _make_generated_rep(tp, orbit, info_G, elems, L, full):
-    return {'group': info_G['name'], 'rotation_order': info_G['rotation_order'], 'mirror': info_G['mirror'], 'glide': info_G['glide'], 'tiles_per_cell': len(orbit), 'tile_orbits': 1, 'isohedral': True, 'generated': True, 'full_group': full['name'], 'torus_lattice': tp.basis, 'lattice': L, 'elements': elems, 'tiles': tp.solution_tiles(list(orbit))}
+    return {'group': info_G['name'], 'rotation_order': info_G['rotation_order'], 'mirror': info_G['mirror'], 'glide': info_G['glide'], 'tiles_per_cell': len(orbit), 'full_tiles_per_cell': full['tiles_per_cell'], 'tile_orbits': 1, 'isohedral': True, 'generated': True, 'full_group': full['name'], 'exact_full': info_G['name'] == full['name'] and full['lattice'] == L and (set(full['elements']) == set(elems)), 'torus_lattice': tp.basis, 'lattice': L, 'full_lattice': full['lattice'], 'elements': elems, 'full_elements': full['elements'], 'tiles': tp.solution_tiles(list(orbit))}
 
 def select_admitted(pair_reps, pair_sizes, rule):
     assert rule in ('any_subgroup', 'same_family', 'full_group'), rule
@@ -87,10 +87,34 @@ def search_transitive(blueprint, max_tiles=12, refine=1):
                         continue
                     info = info or classify_group(L, elems)
                     full = tp.analyse(list(orbit))
+                    if info['name'] == full['name'] and (full['lattice'] != L or set(full['elements']) != set(elems)):
+                        continue
                     key = (info['name'], full['name'])
-                    sizes.setdefault(key, set()).add(len(orbit))
+                    sizes.setdefault(key, set()).add(full['tiles_per_cell'] if info['name'] == full['name'] else len(orbit))
                     if key not in by_pair:
                         by_pair[key] = _make_generated_rep(tp, orbit, info, elems, L, full)
     pair_sizes = {k: sorted(v) for k, v in sizes.items()}
     any_sub = select_admitted(by_pair, pair_sizes, 'any_subgroup')
     return {'orientations': len(orientations), 'stabiliser_order': stabiliser, 'max_tiles': max_tiles, 'refine': refine, 'pairs': pairs, 'by_pair': by_pair, 'pair_sizes': pair_sizes, 'best': {g: e['rep'] for g, e in any_sub.items()}, 'orbit_sizes': {g: e['orbit_sizes'] for g, e in any_sub.items()}}
+
+def enumerate_full_symmetry_isohedral_tilings(blueprint, max_tiles=12, refine=1):
+    orientations, stabiliser = shape_orientations(dilate_blueprint(blueprint, refine))
+    cell_factor = 3 * refine * refine
+    tilings = []
+    for k in range(1, max_tiles + 1):
+        for L in canonical_lattices(cell_factor * k):
+            tp = TorusProblem(L, orientations)
+            if not tp.pl_mask:
+                continue
+            for elems in plane_groups_with_lattice(L):
+                info = None
+                for mask, orbit in group_orbits(tp, elems):
+                    if mask != tp.full:
+                        continue
+                    info = info or classify_group(L, elems)
+                    sol = list(orbit)
+                    full = tp.analyse(sol)
+                    if full['name'] == info['name'] and full['lattice'] == L and (set(full['elements']) == set(elems)):
+                        assert full['tiles_per_cell'] == len(orbit)
+                        tilings.append({'group': full['name'], 'rotation_order': full['rotation_order'], 'mirror': full['mirror'], 'glide': full['glide'], 'point_group': full['point_group'], 'lattice_type': full['lattice_type'], 'tiles_per_cell': full['tiles_per_cell'], 'lattice': full['lattice'], 'elements': full['elements'], 'tiles': tp.solution_tiles(sol)})
+    return tilings

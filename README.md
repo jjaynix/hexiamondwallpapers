@@ -15,12 +15,12 @@ A hexiamond is a polyiamond composed of 6 equilateral triangles. This project co
 ## Project Structure
 
 ```
-├── admitted_table.py       # Generates formatted markdown tables of admitted groups
-├── export_app_data.py      # Exports computed tilings to webapp/data.js
-├── run_full_study.py       # Runs the complete enumeration and classification search
-├── src/                    # Core geometry, lattice, tiling, and classification modules
-├── tests/                  # Verification and test suites
-└── webapp/                 # Interactive visualizer (HTML, CSS, JS)
+├── admitted_table.py
+├── export_app_data.py
+├── run_full_study.py
+├── src/
+├── tests/
+└── webapp/
 ```
 
 ## Getting Started
